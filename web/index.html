@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#14182a" />
+  <title>Retro-Gotchi</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <nav class="top-toolbar" aria-label="Herramientas rápidas">
+    <button id="tbStudio" title="Máscaras, 50 Cartulinas, Colgantes y Taller PNG">🎨 Estudio</button>
+    <button id="tbGlossary" title="Glosario, Tabla de Tipos, 15 Fusiones y Save JSON">📖 Glosario</button>
+    <button id="tbTower" title="Torre de Batalla RPG (1000+∞)">🏰 Torre</button>
+    <button id="tbScold" title="Disciplina / Regañar">📢 Regañar</button>
+    <button id="tbSize" title="Cambiar tamaño">🔍 Tamaño</button>
+    <button id="tbSound" title="Activar/Silenciar audio 8-bit">🔊</button>
+  </nav>
+
+  <main id="deviceWrapper" data-size="medium">
+    <div class="chain-ring"></div>
+    <div id="beadedChain">
+      <span class="bead"></span><span class="bead"></span><span class="bead"></span>
+      <span class="bead"></span><span class="bead"></span>
+      <div id="charmBadge">⭐</div>
+    </div>
+
+    <section id="deviceShell" data-form="classicOval">
+      <img id="shellPngImg" alt="" />
+      <div id="shellMaskArt"></div>
+
+      <header class="shell-header">
+        <span id="shellLogo">RETRO★GOTCHI</span>
+        <span id="lcdModeBadge">CLR</span>
+      </header>
+
+      <div id="lcdBezel">
+        <div id="lcdScreen"></div>
+      </div>
+
+      <footer class="shell-buttons">
+        <div class="shell-btn-wrap">
+          <button id="btnA" class="phys-btn" aria-label="Botón A"></button>
+          <span class="btn-label">A</span>
+        </div>
+        <div class="shell-btn-wrap mid">
+          <button id="btnB" class="phys-btn" aria-label="Botón B"></button>
+          <span class="btn-label">B</span>
+        </div>
+        <div class="shell-btn-wrap">
+          <button id="btnC" class="phys-btn" aria-label="Botón C"></button>
+          <span class="btn-label">C</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div id="modalRoot"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

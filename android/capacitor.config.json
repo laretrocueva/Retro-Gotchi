@@ -1,0 +1,8 @@
+{
+  "appId": "com.retrogotchi.mobile",
+  "appName": "Retro-Gotchi",
+  "webDir": "../web",
+  "server": {
+    "androidScheme": "https"
+  }
+}

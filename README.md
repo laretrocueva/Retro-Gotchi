@@ -48,6 +48,38 @@ Requisitos: macOS 14+ con Command Line Tools (`swiftc`).
 ./macos/scripts/build_app.sh --install
 ```
 
+## Ejecutar en Web (sin instalación)
+
+```bash
+cd web && python3 -m http.server 8080
+# Abre http://localhost:8080 en tu navegador
+```
+
+## Compilar en Windows y Linux (Tauri — Carcasa flotante transparente)
+
+Requisitos: Node.js 20+ y Rust (`cargo`). En Linux además `libwebkit2gtk-4.1-dev`.
+
+```bash
+cd desktop
+npm install
+npx tauri icon ../web/icons/icon-512.png
+npm run build
+```
+
+## Compilar en Android (Capacitor APK)
+
+Requisitos: Node.js 20+, JDK 17 y Android SDK.
+
+```bash
+cd android
+npm install
+npx cap add android
+npx cap sync android
+cd android && ./gradlew assembleDebug
+```
+
+> **CI/CD automático incluido**: al hacer `git push` a `main`, [multiplatform.yml](.github/workflows/multiplatform.yml) despliega la versión **Web en GitHub Pages** y compila automáticamente artefactos para **macOS, Windows, Linux y Android**.
+
 ## Controles rápidos
 
 - **Ratón / Táctil**: Clic en iconos superiores/inferiores, botones físicos `A`, `B`, `C`, y arrastra la carcasa libremente por el escritorio.
