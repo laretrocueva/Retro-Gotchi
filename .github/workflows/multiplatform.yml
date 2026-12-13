@@ -12,9 +12,9 @@ permissions:
   id-token: write
 
 jobs:
-  # 1. Deploy Web / PWA to GitHub Pages
+  # 1. Deploy Web / PWA to GitHub Pages (main branch only)
   deploy-web:
-    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -116,8 +116,11 @@ jobs:
         with:
           path: release-artifacts
           merge-multiple: true
-      - name: List release files
-        run: ls -la release-artifacts
+      - name: Flatten release files
+        run: |
+          mkdir -p release-files
+          find release-artifacts -type f -exec cp {} release-files/ \;
+          ls -lh release-files
       - name: Create GitHub Release with Installers
         uses: softprops/action-gh-release@v2
         with:
@@ -127,9 +130,10 @@ jobs:
             ## Retro-Gotchi ${{ github.ref_name }} — Lanzamiento Multiplataforma
 
             ### Descargas disponibles
-            - **Windows (Instalador)**: descarga el archivo **`*-setup.exe`** o **`*.msi`** (carcasa flotante transparente arrastrable).
+            - **Windows (Instalador)**: descarga **`*-setup.exe`** (instalador NSIS) o **`*.msi`** (carcasa flotante transparente arrastrable).
             - **macOS (App nativa Swift)**: descarga **`Retro-Gotchi-macOS.zip`**, descomprime y arrastra `Retro-Gotchi.app` a Aplicaciones.
             - **Linux**: descarga **`*.AppImage`** o **`*.deb`**.
             - **Android**: descarga **`Retro-Gotchi-Android.apk`**.
+            - **Web (sin instalación)**: https://laretrocueva.github.io/Retro-Gotchi/
           files: |
-            release-artifacts/**/*
+            release-files/*
