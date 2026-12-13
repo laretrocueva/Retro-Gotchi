@@ -1,0 +1,25 @@
+# macOS & Swift
+.DS_Store
+*.app/
+.build/
+.swiftpm/
+*.xcuserstate
+DerivedData/
+
+# Node / Web / Tauri / Capacitor
+node_modules/
+dist/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+android/android/app/build/
+android/android/.gradle/
+android/android/local.properties
+*.apk
+*.aab
+*.dmg
+*.zip
+
+# Editor / Logs
+.vscode/
+.idea/
+*.log
